@@ -1,0 +1,66 @@
+// Observer.java
+interface Observer {
+    void update(String weather);
+}
+
+// Subject.java
+interface Subject {
+    void addObserver(Observer o);
+    void removeObserver(Observer o);
+    void notifyObservers();
+}
+
+// WeatherStation.java
+import java.util.*;
+
+class WeatherStation implements Subject {
+    private List<Observer> observers = new ArrayList<>();
+    private String weather;
+
+    public void setWeather(String weather) {
+        this.weather = weather;
+        notifyObservers();
+    }
+
+    public void addObserver(Observer o) {
+        observers.add(o);
+    }
+
+    public void removeObserver(Observer o) {
+        observers.remove(o);
+    }
+
+    public void notifyObservers() {
+        for (Observer o : observers) {
+            o.update(weather);
+        }
+    }
+}
+
+// Display.java
+class MobileDisplay implements Observer {
+    public void update(String weather) {
+        System.out.println("Mobile display updated: " + weather);
+    }
+}
+
+class DesktopDisplay implements Observer {
+    public void update(String weather) {
+        System.out.println("Desktop display updated: " + weather);
+    }
+}
+
+// Main.java
+public class ObserverDemo {
+    public static void main(String[] args) {
+        WeatherStation station = new WeatherStation();
+        Observer mobile = new MobileDisplay();
+        Observer desktop = new DesktopDisplay();
+
+        station.addObserver(mobile);
+        station.addObserver(desktop);
+
+        station.setWeather("Sunny");
+        station.setWeather("Rainy");
+    }
+}
